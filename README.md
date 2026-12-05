@@ -47,6 +47,10 @@ Everything runs on one phone that gets passed around the table.
 
 The game is saved in the phone's browser, so refreshing the page doesn't lose it.
 
+### 🌱 Gardener
+
+In setup, open **🌱 Gardener** and set any character to a pick number, e.g. Chef → "3rd to pick", Slayer → "7th to pick". Whichever face-down card the 3rd player taps, they're dealt the Chef; everyone else is random. Assignments are kept if you go back to setup, and cleared when Musical Chairs is on (not supported there).
+
 ### 🎵 Musical Chairs variant
 
 Turn on **Musical Chairs variant** in setup. Good characters live on the chairs, and evil characters stay with their player.
