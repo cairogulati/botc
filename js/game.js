@@ -40,6 +40,7 @@ function newGame(scriptFile = null, selection = [], musical = false) {
     clock: 0, // 0 = Night 1, 1 = Day 1, 2 = Night 2, …
     nightDone: [],
     disguises: {}, // role id -> character the Storyteller picked before dealing
+    gardener: {}, // role id -> pick number (1 = first player to take a card)
     votes: [],
     executions: {},
   };
@@ -233,6 +234,7 @@ function renderGameSetup() {
 
 function toggleMusical(on) {
   game.musical = on;
+  if (on) game.gardener = {};
   saveGame();
   renderSetupSummary();
 }
@@ -288,6 +290,7 @@ function renderSetupSummary() {
     ${notesHtml}`;
   dealBtn.disabled = !ready;
   renderDisguisePicker();
+  renderGardenerPicker();
 }
 
 function toggleCharacter(id) {
@@ -395,6 +398,99 @@ function renderDisguisePicker() {
       renderDisguisePicker();
     });
   });
+}
+
+// ---------- Gardener: assign characters by the order players pick cards ----------
+
+function ordinal(n) {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+function renderGardenerPicker() {
+  const box = document.getElementById("game-gardener");
+  if (!box) return;
+  box.hidden = !!game.musical || !game.selection.length;
+  if (box.hidden) return;
+
+  const count = selectedPlayers;
+  Object.keys(game.gardener).forEach((role) => {
+    const n = game.gardener[role];
+    if (!game.selection.includes(role) || !(n >= 1 && n <= count)) delete game.gardener[role];
+  });
+  const assigned = Object.entries(game.gardener).sort((a, b) => a[1] - b[1]);
+
+  const rows = game.selection
+    .slice()
+    .sort((a, b) => getCharacter(a).name.localeCompare(getCharacter(b).name))
+    .map((role) => {
+      const mine = game.gardener[role];
+      const usedPicks = new Set(Object.entries(game.gardener).filter(([r]) => r !== role).map(([, n]) => n));
+      const opts = ['<option value="">Any pick</option>']
+        .concat(
+          Array.from({ length: count }, (_, i) => i + 1)
+            .filter((n) => !usedPicks.has(n))
+            .map((n) => `<option value="${n}"${n === mine ? " selected" : ""}>${ordinal(n)} to pick</option>`)
+        )
+        .join("");
+      return `<label class="grim-field">
+          <span>${escapeHtml(getCharacter(role).name)}</span>
+          <select class="search-input game-input" data-gardener="${escapeHtml(role)}">${opts}</select>
+        </label>`;
+    })
+    .join("");
+
+  const summary = assigned.length
+    ? `<p class="setup-lead">${assigned
+        .map(([role, n]) => `${ordinal(n)} → <strong>${escapeHtml(getCharacter(role).name)}</strong>`)
+        .join(" · ")}</p>`
+    : "";
+
+  box.innerHTML = `<details${assigned.length ? " open" : ""}>
+      <summary><h3 style="display:inline">🌱 Gardener</h3></summary>
+      <p class="setup-lead">Fix a character to the order players take cards: whichever card the 3rd player taps, they get the character set to "3rd to pick". Everyone else stays random.</p>
+      ${summary}
+      ${rows}
+      ${assigned.length ? '<button type="button" class="btn btn-ghost" id="gardener-clear">Clear assignments</button>' : ""}
+    </details>`;
+
+  box.querySelectorAll("[data-gardener]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const n = parseInt(sel.value, 10);
+      if (n) game.gardener[sel.dataset.gardener] = n;
+      else delete game.gardener[sel.dataset.gardener];
+      saveGame();
+      renderGardenerPicker();
+    });
+  });
+  const clear = document.getElementById("gardener-clear");
+  if (clear)
+    clear.addEventListener("click", () => {
+      game.gardener = {};
+      saveGame();
+      renderGardenerPicker();
+    });
+}
+
+// Before a card is revealed, swap face-down cards so the Gardener's
+// assignments land on the right pick. Untaken cards are interchangeable.
+function applyGardener(seat) {
+  const plan = game.gardener || {};
+  if (game.musical || !Object.keys(plan).length) return;
+  const pick = game.players.filter((p) => p.taken).length + 1;
+  const untaken = game.players.map((p, i) => i).filter((i) => !game.players[i].taken);
+  const target = Object.keys(plan).find((role) => plan[role] === pick);
+  const laterRoles = new Set(Object.keys(plan).filter((role) => plan[role] > pick));
+  let j = -1;
+  if (target) {
+    if (game.players[seat].role === target) return;
+    j = untaken.find((i) => game.players[i].role === target);
+  } else if (laterRoles.has(game.players[seat].role)) {
+    j = untaken.find((i) => i !== seat && !laterRoles.has(game.players[i].role));
+  }
+  if (j === undefined || j < 0 || j === seat) return;
+  [game.players[seat], game.players[j]] = [game.players[j], game.players[seat]];
 }
 
 function pickUnused(ids, used, n) {
@@ -509,6 +605,7 @@ function updateRevealButton() {
 }
 
 function revealDealCard() {
+  if (!game.players[dealCard].taken) applyGardener(dealCard);
   const p = game.players[dealCard];
   if (!p.taken) {
     const name = document.getElementById("deal-name").value.trim();
@@ -567,7 +664,9 @@ function renderGame() {
 
 function backToSetup() {
   if (!confirm("Go back to character selection? Everyone's cards will be cleared.")) return;
+  const gardener = game.gardener;
   game = newGame(game.script, game.selection, game.musical);
+  game.gardener = gardener;
   grimoireOpen = false;
   saveGame();
   renderGame();
