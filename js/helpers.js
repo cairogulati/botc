@@ -1,0 +1,180 @@
+// Helper cards: the Storyteller's info tokens ("This is the Demon", "These characters
+// are not in play", "You are"…) shown full screen on the phone, with the players,
+// characters or number on the card, so there's no need to point.
+// Relies on globals from app.js, game.js and grimoire.js.
+
+const HELPER_TITLES = [
+  "This is the Demon",
+  "These are your Minions",
+  "These characters are not in play",
+  "You are",
+  "This player is",
+  "This character selected you",
+  "Your number is",
+  "Yes",
+  "No",
+  "Did you nominate today?",
+  "Did you vote today?",
+  "Use your ability?",
+  "Choose a player",
+  "Choose a character",
+  "You are good",
+  "You are evil",
+];
+
+let helperDraft = null; // { title, custom, players: [id], chars: [roleId], number }
+
+function playersOnTeam(team) {
+  return game.players.filter((p) => getCharacter(p.role).team === team);
+}
+
+// Pre-filled cards for the first-night Minion and Demon info steps.
+function helperPreset(kind) {
+  const ids = (list) => list.map((p) => p.id);
+  if (kind === "demon") return { title: "This is the Demon", players: ids(playersOnTeam("demon")) };
+  if (kind === "minions") return { title: "These are your Minions", players: ids(playersOnTeam("minion")) };
+  if (kind === "bluffs") return { title: "These characters are not in play", chars: [...game.bluffs] };
+  return {};
+}
+
+function showHelperPreset(kind) {
+  showHelperCard({ players: [], chars: [], number: null, custom: "", ...helperPreset(kind) });
+}
+
+// ---------- Builder ----------
+
+function openHelperBuilder(preset = {}) {
+  helperDraft = { title: HELPER_TITLES[0], custom: "", players: [], chars: [], number: null, ...preset };
+  renderHelperBuilder();
+  document.getElementById("helper-builder").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeHelperBuilder() {
+  document.getElementById("helper-builder").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function helperCharOptions() {
+  const ids = new Set([...scriptRoleIds(gameScript()), ...inPlayIds(), ...game.bluffs]);
+  return [...ids].filter((id) => characters[id]).sort((a, b) => getCharacter(a).name.localeCompare(getCharacter(b).name));
+}
+
+function renderHelperBuilder() {
+  const d = helperDraft;
+  const body = document.getElementById("helper-builder-body");
+  const chip = (label, on, attrs) => `<button type="button" class="game-chip${on ? " selected" : ""}" ${attrs}>${label}</button>`;
+
+  body.innerHTML = `
+    <p class="game-label">Card</p>
+    <div class="game-chip-list">
+      ${HELPER_TITLES.map((t) => chip(escapeHtml(t), !d.custom && d.title === t, `data-h-title="${escapeHtml(t)}"`)).join("")}
+    </div>
+    <input type="text" id="helper-custom" class="search-input game-input" placeholder="…or type your own text" value="${escapeHtml(d.custom)}" maxlength="60">
+
+    <p class="game-label">Players</p>
+    <div class="game-chip-list">
+      ${game.players.map((p) => chip(escapeHtml(playerLabel(p)), d.players.includes(p.id), `data-h-player="${p.id}"`)).join("")}
+    </div>
+
+    <p class="game-label">Characters</p>
+    <div class="game-chip-list">
+      ${d.chars.map((id) => chip(`${escapeHtml(getCharacter(id).name)} ✕`, true, `data-h-unchar="${escapeHtml(id)}"`)).join("")}
+    </div>
+    <select id="helper-char-add" class="search-input game-input">
+      <option value="">Add a character…</option>
+      ${helperCharOptions()
+        .filter((id) => !d.chars.includes(id))
+        .map((id) => `<option value="${escapeHtml(id)}">${escapeHtml(getCharacter(id).name)}</option>`)
+        .join("")}
+    </select>
+
+    <p class="game-label">Number</p>
+    <div class="game-chip-list">
+      ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => chip(String(n), d.number === n, `data-h-num="${n}"`)).join("")}
+    </div>`;
+
+  body.querySelectorAll("[data-h-title]").forEach((b) =>
+    b.addEventListener("click", () => {
+      d.title = b.dataset.hTitle;
+      d.custom = "";
+      Object.assign(d, prefillFor(d.title, d));
+      renderHelperBuilder();
+    })
+  );
+  body.querySelector("#helper-custom").addEventListener("input", (e) => {
+    d.custom = e.target.value;
+    body.querySelectorAll("[data-h-title]").forEach((b) => b.classList.toggle("selected", !d.custom && b.dataset.hTitle === d.title));
+  });
+  body.querySelectorAll("[data-h-player]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const id = b.dataset.hPlayer;
+      d.players = d.players.includes(id) ? d.players.filter((x) => x !== id) : [...d.players, id];
+      b.classList.toggle("selected");
+    })
+  );
+  body.querySelectorAll("[data-h-unchar]").forEach((b) =>
+    b.addEventListener("click", () => {
+      d.chars = d.chars.filter((x) => x !== b.dataset.hUnchar);
+      renderHelperBuilder();
+    })
+  );
+  body.querySelector("#helper-char-add").addEventListener("change", (e) => {
+    if (e.target.value) d.chars.push(e.target.value);
+    renderHelperBuilder();
+  });
+  body.querySelectorAll("[data-h-num]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const n = parseInt(b.dataset.hNum, 10);
+      d.number = d.number === n ? null : n;
+      renderHelperBuilder();
+    })
+  );
+}
+
+// Picking a Demon/Minion/bluff card fills in the obvious answer if nothing is chosen yet.
+function prefillFor(title, d) {
+  if (title === "This is the Demon" && !d.players.length) return helperPreset("demon");
+  if (title === "These are your Minions" && !d.players.length) return helperPreset("minions");
+  if (title === "These characters are not in play" && !d.chars.length) return helperPreset("bluffs");
+  return {};
+}
+
+function showHelperFromBuilder() {
+  closeHelperBuilder();
+  showHelperCard(helperDraft);
+}
+
+// ---------- Full-screen card ----------
+
+function showHelperCard(d) {
+  const title = (d.custom || d.title || "").trim();
+  const evil = /evil|demon|minion/i.test(title) && !/not in play/i.test(title);
+  const players = (d.players || []).map(playerById).filter(Boolean);
+  const chars = (d.chars || []).map(getCharacter);
+  const el = document.getElementById("helper-show");
+  el.className = `helper-show show${evil ? " helper-evil" : ""}${/^you are good$/i.test(title) ? " helper-good" : ""}`;
+  el.innerHTML = `
+    <div class="helper-card">
+      <p class="helper-title">${escapeHtml(title)}</p>
+      ${players.length ? `<div class="helper-players">${players.map((p) => `<span>${escapeHtml(playerLabel(p))}</span>`).join("")}</div>` : ""}
+      ${
+        chars.length
+          ? `<div class="helper-chars">${chars
+              .map((c) => `<span class="helper-char helper-char-${teamSide(c.team)}">${escapeHtml(c.name)}</span>`)
+              .join("")}</div>`
+          : ""
+      }
+      ${d.number !== null && d.number !== undefined ? `<div class="helper-number">${d.number}</div>` : ""}
+    </div>
+    <button type="button" class="btn btn-ghost helper-close">Done</button>`;
+  document.body.style.overflow = "hidden";
+  el.querySelector(".helper-close").addEventListener("click", hideHelperCard);
+}
+
+function hideHelperCard() {
+  const el = document.getElementById("helper-show");
+  el.className = "helper-show";
+  el.innerHTML = "";
+  document.body.style.overflow = "";
+}

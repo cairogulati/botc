@@ -2735,3 +2735,130 @@ select.game-input {
   color: var(--gold);
   font-weight: 700;
 }
+
+/* Helper cards (info tokens shown full screen) */
+.night-step {
+  position: relative;
+}
+
+.night-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 46px;
+}
+
+.night-cards .game-chip {
+  font-size: 0.78rem;
+  padding: 6px 10px;
+}
+
+.helper-panel {
+  display: grid;
+  gap: 12px;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.helper-builder-body {
+  display: grid;
+  gap: 8px;
+}
+
+.helper-builder-body .game-label {
+  margin: 8px 0 0;
+}
+
+.helper-show {
+  display: none;
+}
+
+.helper-show.show {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 30%, #2a2540, var(--bg-deep) 70%);
+  text-align: center;
+}
+
+.helper-show.helper-evil {
+  background: radial-gradient(circle at 50% 30%, #4a1020, var(--bg-deep) 70%);
+}
+
+.helper-show.helper-good {
+  background: radial-gradient(circle at 50% 30%, #12382c, var(--bg-deep) 70%);
+}
+
+.helper-card {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+  max-width: 640px;
+  width: 100%;
+}
+
+.helper-title {
+  margin: 0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 4px 24px var(--gold-glow);
+}
+
+.helper-players,
+.helper-chars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.helper-players span {
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  border: 2px solid var(--border-strong);
+}
+
+.helper-char {
+  font-size: clamp(1.3rem, 5.5vw, 2rem);
+  font-weight: 700;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  border: 2px solid;
+}
+
+.helper-char-good {
+  background: var(--good-soft);
+  border-color: var(--good);
+}
+
+.helper-char-evil {
+  background: var(--evil-soft);
+  border-color: var(--crimson-bright);
+}
+
+.helper-number {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(5rem, 30vw, 10rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+.helper-close {
+  min-width: 160px;
+}
