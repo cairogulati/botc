@@ -41,6 +41,8 @@ function newGame(scriptFile = null, selection = [], musical = false) {
     nightDone: [],
     disguises: {}, // role id -> character the Storyteller picked before dealing
     gardener: {}, // role id -> pick number (1 = first player to take a card)
+    picks: 0, // cards taken so far
+    seatedByPick: false, // the circle has been put in pick order
     votes: [],
     executions: {},
   };
@@ -53,6 +55,7 @@ function makePlayer(role, extra = {}) {
     shownAs: null,
     name: "",
     taken: false,
+    pick: null, // 1 = first player to take a card
     dead: false,
     ghostUsed: false,
     alignment: null, // null = the character's team decides
@@ -557,7 +560,7 @@ function renderDeal() {
         : `All ${taken} cards taken`;
   document.getElementById("deal-lead").textContent = game.musical
     ? "Musical Chairs: card numbers are chair numbers. Sit in your chair's seat, tap your card and check your character in secret."
-    : "Pass the phone round. Each player taps a card, enters their name and checks their character in secret.";
+    : "Pass the phone clockwise round the table. Each player taps a card, enters their name and checks their character in secret. The order cards are picked becomes the seating order.";
 
   grid.innerHTML = game.players
     .map((p, i) => {
@@ -612,6 +615,7 @@ function revealDealCard() {
     if (!name) return;
     p.name = name;
     p.taken = true;
+    p.pick = ++game.picks;
     saveGame();
   }
   p.peeked = true;
@@ -646,7 +650,20 @@ function closeDealCard() {
   document.getElementById("deal-modal").classList.remove("show");
   document.body.style.overflow = "";
   dealCard = null;
+  seatByPickOrder();
   renderDeal();
+}
+
+// Once every card is taken, seat the circle in the order the cards were picked
+// (the phone goes clockwise round the table). Musical Chairs keeps chair order.
+// Runs once, so "Rearrange seats" changes made afterwards stick.
+function seatByPickOrder() {
+  if (game.musical || game.seatedByPick || !game.players.length) return;
+  if (!game.players.every((p) => p.taken)) return;
+  const order = (p) => (p.pick == null ? Infinity : p.pick);
+  game.players = game.players.map((p, i) => ({ p, i })).sort((a, b) => order(a.p) - order(b.p) || a.i - b.i).map((x) => x.p);
+  game.seatedByPick = true;
+  saveGame();
 }
 
 // ---------- Page ----------

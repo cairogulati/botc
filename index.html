@@ -286,7 +286,7 @@
   </section>
 
   <section id="game-deal" hidden>
-    <p class="page-lead" id="deal-lead">Pass the phone round. Each player taps a card, enters their name and checks their character in secret.</p>
+    <p class="page-lead" id="deal-lead">Pass the phone clockwise round the table. Each player taps a card, enters their name and checks their character in secret. The order cards are picked becomes the seating order.</p>
     <p class="game-label" id="deal-progress"></p>
     <div id="deal-grid" class="deal-grid"></div>
     <div class="btn-row game-footer-actions">
@@ -321,6 +321,7 @@
         <button type="button" class="game-chip" id="grim-swap-btn" onclick="toggleSwapMode()">↔ Rearrange seats</button>
         <button type="button" class="game-chip" onclick="addTraveller()">＋ Traveller</button>
         <button type="button" class="game-chip" onclick="showTownSquare()">👁 Town square</button>
+        <button type="button" class="game-chip" onclick="openHelperBuilder()">🪧 Show a card</button>
         <button type="button" class="game-chip" id="grim-music-btn" onclick="openMusicRound()" hidden>🎵 Music round</button>
       </div>
       <div id="grim-tray" class="grim-tray" aria-label="Reminder tokens"></div>
@@ -492,6 +493,19 @@
   </div>
 </div>
 
+<!-- Helper cards: build a Storyteller info card, then show it full screen -->
+<div id="helper-builder" class="modal" role="dialog" aria-modal="true" aria-labelledby="helper-builder-title">
+  <div class="modal-panel helper-panel">
+    <div class="modal-header">
+      <h2 class="modal-title" id="helper-builder-title">🪧 Show a card</h2>
+      <button class="modal-close" onclick="closeHelperBuilder()" aria-label="Close">✕</button>
+    </div>
+    <div id="helper-builder-body" class="helper-builder-body"></div>
+    <button type="button" class="btn btn-primary" onclick="showHelperFromBuilder()">Show to player →</button>
+  </div>
+</div>
+<div id="helper-show" class="helper-show" role="dialog" aria-modal="true"></div>
+
 <nav class="bottom-nav" aria-label="Main navigation">
   <button class="active" data-page="home" onclick="show('home', this)">
     <span class="nav-icon">🏠</span>
@@ -522,6 +536,7 @@
 <script src="js/app.js"></script>
 <script src="js/game.js"></script>
 <script src="js/grimoire.js"></script>
+<script src="js/helpers.js"></script>
 <script src="js/library.js"></script>
 </body>
 </html>

@@ -73,6 +73,7 @@ function votesNeeded() {
 
 function openGrimoire() {
   if (!confirm("Storyteller only — make sure no players can see the screen.")) return;
+  seatByPickOrder();
   grimoireOpen = true;
   townSquare = false;
   grimSelected = null;
@@ -715,6 +716,17 @@ function renderNightOrder() {
               return `<span class="night-actor${p.dead ? " dead" : ""}">${escapeHtml(playerLabel(p))}${p.dead ? " 💀" : ""}${fake}</span>`;
             })
             .join("");
+          const cards =
+            s.id === "minioninfo"
+              ? [["demon", "This is the Demon"], ["minions", "These are your Minions"]]
+              : s.id === "demoninfo"
+                ? [["minions", "These are your Minions"], ["bluffs", "Not in play"]]
+                : [];
+          const cardBtns = s.special
+            ? cards.map(([k, label]) => `<button type="button" class="game-chip" data-hcard="${k}">🪧 ${label}</button>`).join("")
+            : s.id === "dusk" || s.id === "dawn"
+              ? ""
+              : `<button type="button" class="game-chip" data-hbuild>🪧 Show a card</button>`;
           return `
           <li class="night-step${done ? " done" : ""}${s.special ? " special" : ""}">
             <label>
@@ -725,10 +737,14 @@ function renderNightOrder() {
                 <span class="night-step-text">${escapeHtml(s.text)}</span>
               </span>
             </label>
+            ${cardBtns ? `<div class="night-cards">${cardBtns}</div>` : ""}
           </li>`;
         })
         .join("")
     : '<div class="empty-state"><p>Nobody in play wakes tonight.</p></div>';
+
+  pane.querySelectorAll("[data-hcard]").forEach((b) => b.addEventListener("click", () => showHelperPreset(b.dataset.hcard)));
+  pane.querySelectorAll("[data-hbuild]").forEach((b) => b.addEventListener("click", () => openHelperBuilder()));
 
   pane.querySelectorAll("[data-step]").forEach((box) => {
     box.addEventListener("change", () => {

@@ -37,13 +37,14 @@ Lines starting with `#` are ignored.
 Everything runs on one phone that gets passed around the table.
 
 1. **Setup:** the Storyteller picks the script and player count, then taps characters to select or deselect them, or uses 🎲 Random setup. The counters show the expected Townsfolk/Outsider/Minion/Demon split, including setup changes such as the Baron's. You can also use a random setup drawn in a script's Grimoire tab with "Use this setup for a game".
-2. **Deal:** each player taps a face-down card, enters their name and sees their character, then hides it and passes the phone on. The Drunk, Lunatic and Marionette are shown the character they think they are: the Storyteller picks it in setup ("Who do they think they are?") or leaves it random, and can change it later from that player's seat in the grimoire.
+2. **Deal:** pass the phone clockwise round the table. Each player taps a face-down card, enters their name and sees their character, then hides it and passes the phone on. Once every card is taken, the grimoire circle is seated in the order the cards were picked (not the card numbers), so it matches the table. Musical Chairs keeps chair order. The Drunk, Lunatic and Marionette are shown the character they think they are: the Storyteller picks it in setup ("Who do they think they are?") or leaves it random, and can change it later from that player's seat in the grimoire.
 3. **Grimoire:** the Storyteller opens it after a confirm.
    - **Circle:** reminder tokens for the characters in play sit in a tray above the circle. Tap one ("Poisoned", "Red Herring"…), then tap a player to place it; tap a placed reminder to remove it. Tap a seat to see its ability and jinxes, mark them dead, track their ghost vote, switch alignment, change their character or write notes. "Rearrange seats" swaps players so the circle matches the table, "＋ Traveller" adds a traveller, and "Town square" hides every character so you can show the table.
    - **Clock:** step through Night 1, Day 1, Night 2…
    - **Night:** the official wake order for tonight, with only the characters in play, who to wake (a Drunk shows under the character they think they are) and what to do. Tick steps off as you go.
    - **Votes:** record nominations and raised hands. It counts votes against the number needed, uses up ghost votes, shows who's on the block (ties mean nobody) and executes them.
    - **Info:** Demon bluffs, Fabled in play and the jinxes on this script.
+   - **🪧 Helper cards:** show info tokens full screen instead of pointing. On Night 1, the Minion info and Demon info steps have one-tap cards (This is the Demon, These are your Minions, Not in play) filled in from the grimoire. Every other step, and the Circle tools, have "🪧 Show a card": pick a card (You are, This player is, Your number is, Yes/No…) or type your own, add players, characters and/or a number, and show it.
 
 The game is saved in the phone's browser, so refreshing the page doesn't lose it.
 
