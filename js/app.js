@@ -372,7 +372,7 @@ function parseScriptJson(data) {
 async function fetchScriptJson(script) {
   if (!script.json) return null;
   if (!script.jsonPromise) {
-    script.jsonPromise = fetch(script.json)
+    script.jsonPromise = fetch(script.json, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => (Array.isArray(data) ? data : null))
       .catch(() => null);
@@ -958,7 +958,7 @@ function applyScheduleSetting(key, value) {
 
 async function loadCurrentScript() {
   try {
-    const res = await fetch("current-script.txt");
+    const res = await fetch("current-script.txt", { cache: "no-store" });
     const text = await res.text();
     const lines = text
       .split(/\r?\n/)
@@ -979,7 +979,7 @@ async function loadScripts() {
   await loadCurrentScript();
 
   try {
-    const res = await fetch("data/scripts.json");
+    const res = await fetch("data/scripts.json", { cache: "no-store" });
     const data = await res.json();
     allScripts = Array.isArray(data) ? data : [];
   } catch {
