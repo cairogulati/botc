@@ -2754,16 +2754,44 @@ select.game-input {
   padding: 6px 10px;
 }
 
+/* The builder: header and "Show to player" stay put, only the middle scrolls,
+   and it fits the visible screen between the phone browser's toolbars (dvh). */
+#helper-builder {
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  align-items: stretch;
+}
+
 .helper-panel {
-  display: grid;
-  gap: 12px;
-  max-height: 90vh;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  height: 100%;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.helper-panel .modal-header,
+.helper-panel > .btn {
+  flex-shrink: 0;
+  margin: 0;
 }
 
 .helper-builder-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: grid;
+  align-content: start;
   gap: 8px;
+  padding-right: 2px;
 }
 
 .helper-builder-body .game-label {
@@ -2776,14 +2804,18 @@ select.game-input {
 
 .helper-show.show {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
   z-index: 300;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  padding: 24px;
+  gap: 24px;
+  overflow-y: auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
   background: radial-gradient(circle at 50% 30%, #2a2540, var(--bg-deep) 70%);
   text-align: center;
 }
@@ -2860,5 +2892,13 @@ select.game-input {
 }
 
 .helper-close {
-  min-width: 160px;
+  min-width: 180px;
+  min-height: 48px;
+  flex-shrink: 0;
+}
+
+.helper-x {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
 }

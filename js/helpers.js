@@ -155,6 +155,7 @@ function showHelperCard(d) {
   const el = document.getElementById("helper-show");
   el.className = `helper-show show${evil ? " helper-evil" : ""}${/^you are good$/i.test(title) ? " helper-good" : ""}`;
   el.innerHTML = `
+    <button type="button" class="modal-close helper-x" aria-label="Close">✕</button>
     <div class="helper-card">
       <p class="helper-title">${escapeHtml(title)}</p>
       ${players.length ? `<div class="helper-players">${players.map((p) => `<span>${escapeHtml(playerLabel(p))}</span>`).join("")}</div>` : ""}
@@ -169,7 +170,7 @@ function showHelperCard(d) {
     </div>
     <button type="button" class="btn btn-ghost helper-close">Done</button>`;
   document.body.style.overflow = "hidden";
-  el.querySelector(".helper-close").addEventListener("click", hideHelperCard);
+  el.querySelectorAll(".helper-close, .helper-x").forEach((b) => b.addEventListener("click", hideHelperCard));
 }
 
 function hideHelperCard() {
