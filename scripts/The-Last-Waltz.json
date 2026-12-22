@@ -1,0 +1,121 @@
+[
+  {
+    "id": "_meta",
+    "author": "Minor Deity",
+    "name": "The Last Waltz",
+    "firstNight": [
+      "dusk",
+      "minioninfo",
+      "demoninfo",
+      "poisoner",
+      "witch",
+      "empath",
+      "fortuneteller",
+      "butler",
+      "dreamer",
+      "nightwatchman",
+      "chambermaid",
+      "dawn",
+      "leviathan"
+    ],
+    "otherNight": [
+      "dusk",
+      "poisoner",
+      "witch",
+      "lycanthrope",
+      "assassin",
+      "gossip",
+      "empath",
+      "fortuneteller",
+      "undertaker",
+      "dreamer",
+      "flowergirl",
+      "towncrier",
+      "oracle",
+      "juggler",
+      "nightwatchman",
+      "butler",
+      "chambermaid",
+      "dawn",
+      "leviathan"
+    ]
+  },
+  {
+    "id": "empath"
+  },
+  {
+    "id": "fortuneteller"
+  },
+  {
+    "id": "undertaker"
+  },
+  {
+    "id": "chambermaid"
+  },
+  {
+    "id": "dreamer"
+  },
+  {
+    "id": "flowergirl"
+  },
+  {
+    "id": "towncrier"
+  },
+  {
+    "id": "oracle"
+  },
+  {
+    "id": "savant"
+  },
+  {
+    "id": "artist"
+  },
+  {
+    "id": "slayer"
+  },
+  {
+    "id": "juggler"
+  },
+  {
+    "id": "gossip"
+  },
+  {
+    "id": "nightwatchman"
+  },
+  {
+    "id": "lycanthrope"
+  },
+  {
+    "id": "fisherman"
+  },
+  {
+    "id": "recluse"
+  },
+  {
+    "id": "saint"
+  },
+  {
+    "id": "butler"
+  },
+  {
+    "id": "politician"
+  },
+  {
+    "id": "puzzlemaster"
+  },
+  {
+    "id": "poisoner"
+  },
+  {
+    "id": "assassin"
+  },
+  {
+    "id": "witch"
+  },
+  {
+    "id": "goblin"
+  },
+  {
+    "id": "leviathan"
+  }
+]

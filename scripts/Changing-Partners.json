@@ -1,0 +1,138 @@
+[
+  {
+    "id": "_meta",
+    "author": "Minor Deity",
+    "name": "Changing Partners",
+    "firstNight": [
+      "dusk",
+      "philosopher",
+      "alchemist",
+      "minioninfo",
+      "demoninfo",
+      "snakecharmer",
+      "empath",
+      "fortuneteller",
+      "dreamer",
+      "mathematician",
+      "dawn",
+      "vizier"
+    ],
+    "otherNight": [
+      "dusk",
+      "philosopher",
+      "snakecharmer",
+      "pithag",
+      "scarletwoman",
+      "lycanthrope",
+      "fanggu",
+      "nodashii",
+      "vigormortis",
+      "assassin",
+      "gossip",
+      "hatter",
+      "barber",
+      "moonchild",
+      "empath",
+      "fortuneteller",
+      "dreamer",
+      "flowergirl",
+      "juggler",
+      "mathematician",
+      "riot",
+      "dawn"
+    ]
+  },
+  {
+    "id": "cannibal"
+  },
+  {
+    "id": "philosopher"
+  },
+  {
+    "id": "snakecharmer"
+  },
+  {
+    "id": "alchemist"
+  },
+  {
+    "id": "lycanthrope"
+  },
+  {
+    "id": "mathematician"
+  },
+  {
+    "id": "savant"
+  },
+  {
+    "id": "artist"
+  },
+  {
+    "id": "juggler"
+  },
+  {
+    "id": "fisherman"
+  },
+  {
+    "id": "slayer"
+  },
+  {
+    "id": "gossip"
+  },
+  {
+    "id": "flowergirl"
+  },
+  {
+    "id": "dreamer"
+  },
+  {
+    "id": "empath"
+  },
+  {
+    "id": "fortuneteller"
+  },
+  {
+    "id": "barber"
+  },
+  {
+    "id": "hatter"
+  },
+  {
+    "id": "heretic"
+  },
+  {
+    "id": "klutz"
+  },
+  {
+    "id": "moonchild"
+  },
+  {
+    "id": "politician"
+  },
+  {
+    "id": "pithag"
+  },
+  {
+    "id": "scarletwoman"
+  },
+  {
+    "id": "assassin"
+  },
+  {
+    "id": "boomdandy"
+  },
+  {
+    "id": "vizier"
+  },
+  {
+    "id": "fanggu"
+  },
+  {
+    "id": "vigormortis"
+  },
+  {
+    "id": "nodashii"
+  },
+  {
+    "id": "riot"
+  }
+]
