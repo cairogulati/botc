@@ -54,7 +54,7 @@ TEAMS = [
 META_STEPS = {
     "dusk": ("Dusk", "Check that all eyes are closed. Some travellers act."),
     "minioninfo": ("Minion info", "If 7 or more players: wake the Minions. Show the THIS IS THE DEMON token and point to the Demon."),
-    "demoninfo": ("Demon info & bluffs", "If 7 or more players: wake the Demon. Show the THESE ARE YOUR MINIONS token and point to the Minions. Show three not-in-play good characters as bluffs."),
+    "demoninfo": ("Demon info", "If 7 or more players: wake the Demon. Show the THESE ARE YOUR MINIONS token and point to the Minions. No bluffs in Musical Chairs \u2014 the Demon's cover is whatever chair they are sitting on, and it changes every music round."),
     "dawn": ("Dawn", "Wait a few seconds. Call for eyes open, then announce who died."),
 }
 

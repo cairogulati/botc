@@ -687,8 +687,14 @@ function renderNightOrder() {
     if (SPECIAL_STEPS[id]) {
       if ((id === "minioninfo" || id === "demoninfo") && (!first || game.players.length < 7)) return;
       let text = SPECIAL_STEPS[id].text;
-      if (id === "demoninfo" && game.bluffs.length) {
-        text += ` Bluffs: ${game.bluffs.map((b) => getCharacter(b).name).join(", ")}.`;
+      if (id === "demoninfo") {
+        if (game.musical) {
+          text =
+            "Wake the Demon. Show the THESE ARE YOUR MINIONS token and point to all Minions. " +
+            "No bluffs: their cover is whatever chair they are sitting on, and it changes every music round.";
+        } else if (game.bluffs.length) {
+          text += ` Bluffs: ${game.bluffs.map((b) => getCharacter(b).name).join(", ")}.`;
+        }
       }
       steps.push({ id, name: SPECIAL_STEPS[id].name, text, actors: [], special: true });
       return;
@@ -720,7 +726,9 @@ function renderNightOrder() {
             s.id === "minioninfo"
               ? [["demon", "This is the Demon"], ["minions", "These are your Minions"]]
               : s.id === "demoninfo"
-                ? [["minions", "These are your Minions"], ["bluffs", "Not in play"]]
+                ? game.musical
+                  ? [["minions", "These are your Minions"]]
+                  : [["minions", "These are your Minions"], ["bluffs", "Not in play"]]
                 : [];
           const cardBtns = s.special
             ? cards.map(([k, label]) => `<button type="button" class="game-chip" data-hcard="${k}">🪧 ${label}</button>`).join("")
@@ -911,6 +919,8 @@ function jinxesFor(id) {
 }
 
 function renderInfo() {
+  const bluffCard = document.getElementById("grim-bluffs-card");
+  if (bluffCard) bluffCard.hidden = !!game.musical;
   const bluffs = document.getElementById("grim-bluffs");
   bluffs.innerHTML = game.bluffs.length
     ? game.bluffs.map((id) => `<span class="grim-bluff">${escapeHtml(getCharacter(id).name)}</span>`).join("")
