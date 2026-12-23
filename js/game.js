@@ -501,6 +501,13 @@ function pickUnused(ids, used, n) {
 }
 
 function rollBluffs() {
+  // Musical Chairs: every good character in play sits on a chair, so a bluff
+  // drawn from the unused pile is a character with no chair — a tell, not a
+  // bluff. The Demon's cover is whatever chair they are sitting on.
+  if (game.musical) {
+    game.bluffs = [];
+    return;
+  }
   const script = gameScript();
   const used = new Set(game.players.flatMap((p) => [p.role, p.shownAs].filter(Boolean)));
   const good = scriptRoleIds(script).filter((id) => ["townsfolk", "outsider"].includes(getCharacter(id).team));
