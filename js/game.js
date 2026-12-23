@@ -631,17 +631,20 @@ function revealDealCard() {
   const side = teamSide(shown.team);
   const chairEl = document.getElementById("deal-reveal-chair");
   const chair = game.musical ? game.chairs[dealCard] : null;
+  const claimEl = document.getElementById("deal-reveal-claim");
   if (chair && p.carried) {
     const bluff = getCharacter(chair.shownAs || chair.role);
-    chairEl.innerHTML = `🎵 You keep your character when you change chairs. Chair ${dealCard + 1} holds the <strong>${escapeHtml(
-      bluff.name
-    )}</strong>, which does nothing while you sit on it, so you can claim it.`;
-    chairEl.hidden = false;
+    document.getElementById("deal-claim-num").textContent = dealCard + 1;
+    document.getElementById("deal-claim-role").textContent = bluff.name;
+    claimEl.hidden = false;
+    chairEl.hidden = true;
   } else if (chair) {
-    chairEl.textContent = `🎵 This is chair ${dealCard + 1}'s character. When you change chairs, you become the new chair's character.`;
+    chairEl.textContent = `🎵 Chair ${dealCard + 1}. Change chairs, change character.`;
     chairEl.hidden = false;
+    claimEl.hidden = true;
   } else {
     chairEl.hidden = true;
+    claimEl.hidden = true;
   }
   document.getElementById("deal-reveal-hello").textContent = `${p.name}, you are the`;
   document.getElementById("deal-reveal-role").textContent = shown.name;

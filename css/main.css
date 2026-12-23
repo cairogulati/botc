@@ -2902,3 +2902,35 @@ select.game-input {
   top: max(12px, env(safe-area-inset-top));
   right: 12px;
 }
+
+.deal-reveal-claim {
+  margin: 16px 0 0;
+  padding: 12px 14px 13px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+}
+
+.deal-claim-label {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.deal-claim-role {
+  margin: 2px 0 4px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+.deal-claim-note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
