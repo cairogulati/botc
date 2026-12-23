@@ -536,12 +536,10 @@ function openMusicRound() {
 function shuffleMusicDraft() {
   const chairs = musicChairs();
   const people = chairs.map((i) => game.players[i].id);
-  let order = people;
-  // Nobody may land back in the chair they left (when that's possible).
-  for (let tries = 0; tries < 200; tries++) {
-    order = shuffle(people);
-    if (people.length < 2 || order.every((id, k) => id !== people[k])) break;
-  }
+  // A plain shuffle: a player may draw the chair they were already in. Forcing
+  // a derangement would tell the room "nobody is who they were" every single
+  // round, which is a free deduction good should not get.
+  const order = shuffle(people);
   chairs.forEach((i, k) => (musicDraft.seats[i] = order[k]));
   renderMusicPanel();
 }
@@ -611,11 +609,11 @@ function renderMusicPanel() {
       <h3>🎵 Music round</h3>
       <button type="button" class="modal-close" data-music="cancel" aria-label="Close">✕</button>
     </div>
-    <p class="setup-lead">Play the music, then record who sat where once it stops. Dead players stay put. You can also let the site pick new seats and read them out.${
+    <p class="setup-lead">Shuffle the seats, then let each player tap their own name on the deal screen to find their new chair and character. Dead players stay put. You can also record a physical scramble by hand below.${
       clock.night ? " ⚠️ It's night: music rounds normally happen at dusk." : ""
     }</p>
     <div class="btn-row">
-      <button type="button" class="btn btn-ghost" data-music="shuffle">🎲 Pick new seats for me</button>
+      <button type="button" class="btn btn-ghost" data-music="shuffle">🎲 Shuffle the seats</button>
     </div>
     ${rows}
     ${dupes.size ? '<p class="grim-seat-jinx">Someone is in two chairs. Fix the highlighted rows.</p>' : ""}
