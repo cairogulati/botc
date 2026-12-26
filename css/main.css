@@ -2995,3 +2995,20 @@ select.game-input {
   letter-spacing: 0.03em;
   color: var(--gold);
 }
+
+/* Day-long reminders cleared by the clock */
+.grim-expiry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 9px 10px 9px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  background: var(--gold-soft);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.grim-expiry .btn { flex: none; padding: 5px 12px; font-size: 0.82rem; }

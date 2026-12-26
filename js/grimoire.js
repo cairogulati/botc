@@ -107,12 +107,72 @@ function leaveTownSquare() {
   renderGrimoire();
 }
 
+
+// Reminders that only cover one day or one night, cleared when the clock moves
+// past them. Keyed by character, because the same word means different things:
+// the Poisoner's "Poisoned" lasts a day, No Dashii's and Vigormortis's do not.
+// Anything not listed here is never removed automatically.
+const EXPIRES_AT_DUSK = {   // placed at night, spent by the end of the next day
+  poisoner: ["Poisoned"],
+  witch: ["Cursed"],
+  cerenovus: ["Mad"],
+  harpy: ["Mad", "2nd"],
+  minstrel: ["Everyone Is Drunk"],
+  innkeeper: ["Drunk"],
+  sailor: ["Drunk"],
+  goon: ["Drunk"],
+  organgrinder: ["Drunk"],
+};
+const EXPIRES_AT_DAWN = {   // covers one night, or one day the night has now read
+  monk: ["Safe"],
+  innkeeper: ["Safe"],
+  alhadikhia: ["1", "2", "3"],
+  undertaker: ["Died Today"],
+  godfather: ["Died Today"],
+  zombuul: ["Died Today"],
+  flowergirl: ["Demon Voted", "Demon Not Voted"],
+  towncrier: ["Minion Nominated", "Minions Not Nominated"],
+  barber: ["Haircuts Tonight"],
+  hatter: ["Tea Party Tonight"],
+};
+
+let lastExpiry = null; // { removed: [{ pid, reminder }], labels: [] } for undo
+
+function expireReminders(intoNight) {
+  const table = intoNight ? EXPIRES_AT_DUSK : EXPIRES_AT_DAWN;
+  const removed = [];
+  game.players.forEach((p) => {
+    p.reminders = (p.reminders || []).filter((r) => {
+      const gone = r.from && (table[r.from] || []).includes(r.text);
+      if (gone) removed.push({ pid: p.id, reminder: r });
+      return !gone;
+    });
+  });
+  lastExpiry = removed.length
+    ? { removed, labels: [...new Set(removed.map((x) => x.reminder.text))] }
+    : null;
+}
+
+function undoExpiry() {
+  if (!lastExpiry) return;
+  lastExpiry.removed.forEach(({ pid, reminder }) => {
+    const p = playerById(pid);
+    if (p) p.reminders.push(reminder);
+  });
+  lastExpiry = null;
+  saveGame();
+  renderGrimoire();
+}
+
 function stepClock(delta) {
   const next = Math.max(0, game.clock + delta);
   if (next === game.clock) return;
+  const forward = next > game.clock;
   game.clock = next;
   game.nightDone = [];
   voteDraft = null;
+  if (forward) expireReminders(next % 2 === 0);
+  else lastExpiry = null;
   saveGame();
   renderGrimoire();
 }
@@ -218,6 +278,7 @@ function renderCircle() {
     });
   });
 
+  renderExpiryBar();
   renderReminderTray();
   renderSeatPanel();
   renderMusicPanel();
@@ -259,6 +320,21 @@ function onTokenClick(id) {
   }
   grimSelected = grimSelected === id ? null : id;
   renderCircle();
+}
+
+function renderExpiryBar() {
+  const bar = document.getElementById("grim-expiry");
+  if (!bar) return;
+  if (!lastExpiry || townSquare) {
+    bar.hidden = true;
+    bar.innerHTML = "";
+    return;
+  }
+  const n = lastExpiry.removed.length;
+  bar.hidden = false;
+  bar.innerHTML = `<span>Cleared ${n} reminder${n === 1 ? "" : "s"}: ${escapeHtml(lastExpiry.labels.join(", "))}</span>
+    <button type="button" class="btn btn-ghost" id="grim-expiry-undo">Undo</button>`;
+  bar.querySelector("#grim-expiry-undo").addEventListener("click", undoExpiry);
 }
 
 function renderReminderTray() {
