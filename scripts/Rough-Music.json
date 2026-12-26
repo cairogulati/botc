@@ -1,0 +1,120 @@
+[
+  {
+    "id": "_meta",
+    "author": "Minor Deity",
+    "name": "Rough Music",
+    "firstNight": [
+      "dusk",
+      "kazali",
+      "boffin",
+      "yaggababble",
+      "minioninfo",
+      "demoninfo",
+      "marionette",
+      "wizard",
+      "organgrinder",
+      "empath",
+      "fortuneteller",
+      "knight",
+      "shugenja",
+      "mathematician",
+      "dawn"
+    ],
+    "otherNight": [
+      "dusk",
+      "wizard",
+      "monk",
+      "organgrinder",
+      "exorcist",
+      "alhadikhia",
+      "yaggababble",
+      "kazali",
+      "sweetheart",
+      "professor",
+      "ravenkeeper",
+      "empath",
+      "fortuneteller",
+      "undertaker",
+      "mathematician",
+      "dawn"
+    ]
+  },
+  {
+    "id": "knight"
+  },
+  {
+    "id": "shugenja"
+  },
+  {
+    "id": "empath"
+  },
+  {
+    "id": "mathematician"
+  },
+  {
+    "id": "fortuneteller"
+  },
+  {
+    "id": "undertaker"
+  },
+  {
+    "id": "monk"
+  },
+  {
+    "id": "exorcist"
+  },
+  {
+    "id": "professor"
+  },
+  {
+    "id": "soldier"
+  },
+  {
+    "id": "minstrel"
+  },
+  {
+    "id": "ravenkeeper"
+  },
+  {
+    "id": "fool"
+  },
+  {
+    "id": "virgin"
+  },
+  {
+    "id": "golem"
+  },
+  {
+    "id": "sweetheart"
+  },
+  {
+    "id": "zealot"
+  },
+  {
+    "id": "heretic"
+  },
+  {
+    "id": "psychopath"
+  },
+  {
+    "id": "wizard"
+  },
+  {
+    "id": "marionette"
+  },
+  {
+    "id": "organgrinder"
+  },
+  {
+    "id": "boffin"
+  },
+  {
+    "id": "yaggababble"
+  },
+  {
+    "id": "kazali"
+  },
+  {
+    "id": "alhadikhia"
+  }
+]
