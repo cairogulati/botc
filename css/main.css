@@ -3012,3 +3012,32 @@ select.game-input {
 }
 
 .grim-expiry .btn { flex: none; padding: 5px 12px; font-size: 0.82rem; }
+
+/* Kill verdict on the choose-a-player card */
+.helper-verdict {
+  margin: 0 0 14px;
+  padding: 12px 14px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  background: var(--gold-soft);
+  text-align: left;
+}
+
+.helper-verdict-name {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.helper-verdict-notes { margin: 0 0 11px; padding-left: 18px; }
+.helper-verdict-notes li { font-size: 0.9rem; line-height: 1.4; margin-bottom: 4px; }
+
+.helper-verdict-clear {
+  margin: 0 0 11px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.helper-verdict-btns { display: flex; gap: 8px; }
+.helper-verdict-btns .btn { flex: 1; padding: 10px 8px; }
