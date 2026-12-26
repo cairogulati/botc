@@ -728,11 +728,15 @@ function renderNightOrder() {
                   ? [["minions", "These are your Minions"]]
                   : [["minions", "These are your Minions"], ["bluffs", "Not in play"]]
                 : [];
+          // Characters that mark someone get a pick list on the card itself, so the
+          // reminder lands in the grimoire without leaving the night sheet.
+          const roleId = s.roleId || s.id;
+          const marks = !s.special && characters[roleId] && helperReminderList(roleId).length;
           const cardBtns = s.special
             ? cards.map(([k, label]) => `<button type="button" class="game-chip" data-hcard="${k}">🪧 ${label}</button>`).join("")
             : s.id === "dusk" || s.id === "dawn"
               ? ""
-              : `<button type="button" class="game-chip" data-hbuild>🪧 Show a card</button>`;
+              : `${marks ? `<button type="button" class="game-chip" data-hchoose="${escapeHtml(roleId)}">🎯 Choose a player</button>` : ""}<button type="button" class="game-chip" data-hbuild>🪧 Show a card</button>`;
           return `
           <li class="night-step${done ? " done" : ""}${s.special ? " special" : ""}">
             <label>
@@ -751,6 +755,7 @@ function renderNightOrder() {
 
   pane.querySelectorAll("[data-hcard]").forEach((b) => b.addEventListener("click", () => showHelperPreset(b.dataset.hcard)));
   pane.querySelectorAll("[data-hbuild]").forEach((b) => b.addEventListener("click", () => openHelperBuilder()));
+  pane.querySelectorAll("[data-hchoose]").forEach((b) => b.addEventListener("click", () => showHelperChoose(b.dataset.hchoose)));
 
   pane.querySelectorAll("[data-step]").forEach((box) => {
     box.addEventListener("change", () => {

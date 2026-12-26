@@ -2934,3 +2934,64 @@ select.game-input {
   line-height: 1.35;
   color: var(--text-muted);
 }
+
+/* "Choose a player" helper card */
+.helper-choose { width: min(520px, 100%); }
+
+.helper-choose-sub {
+  margin: -4px 0 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.helper-rem-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.helper-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 52vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.helper-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.helper-pick.picked {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.helper-pick.dead .helper-pick-name { opacity: 0.55; }
+
+.helper-pick-mark {
+  flex: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+}

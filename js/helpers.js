@@ -179,3 +179,87 @@ function hideHelperCard() {
   el.innerHTML = "";
   document.body.style.overflow = "";
 }
+
+// ---------- "Choose a player" card ----------
+// For characters that mark someone (Witch → Cursed, Monk → Safe, Exorcist →
+// Chosen…). The card shows the player list, and tapping a name writes the
+// reminder straight into the grimoire, so there is no trip back to the circle.
+
+let chooseDraft = null; // { roleId, text }
+
+function helperReminderList(roleId) {
+  const c = characters[roleId] ? getCharacter(roleId) : null;
+  if (!c) return [];
+  return [...new Set([...(c.reminders || []), ...(c.remindersGlobal || [])])];
+}
+
+function hasReminder(p, roleId, text) {
+  return (p.reminders || []).some((r) => r.from === roleId && r.text === text);
+}
+
+function showHelperChoose(roleId) {
+  const list = helperReminderList(roleId);
+  if (!list.length) return openHelperBuilder();
+  chooseDraft = { roleId, text: list[0] };
+  renderHelperChoose();
+}
+
+function toggleChooseReminder(pid) {
+  const { roleId, text } = chooseDraft;
+  const p = playerById(pid);
+  if (!p) return;
+  const i = (p.reminders || []).findIndex((r) => r.from === roleId && r.text === text);
+  if (i >= 0) p.reminders.splice(i, 1);
+  else p.reminders.push({ from: roleId, text });
+  saveGame();
+  renderCircle();
+  renderHelperChoose();
+}
+
+function renderHelperChoose() {
+  const { roleId, text } = chooseDraft;
+  const c = getCharacter(roleId);
+  const list = helperReminderList(roleId);
+  const placed = game.players.filter((p) => hasReminder(p, roleId, text)).length;
+  const el = document.getElementById("helper-show");
+  el.className = `helper-show show${teamSide(c.team) === "evil" ? " helper-evil" : ""}`;
+  el.innerHTML = `
+    <button type="button" class="modal-close helper-x" aria-label="Close">✕</button>
+    <div class="helper-card helper-choose">
+      <p class="helper-title">Choose a player</p>
+      <p class="helper-choose-sub">${escapeHtml(c.name)}${placed ? ` · ${placed} marked` : ""}</p>
+      ${
+        list.length > 1
+          ? `<div class="helper-rem-row">${list
+              .map(
+                (t) =>
+                  `<button type="button" class="game-chip${t === text ? " selected" : ""}" data-h-rem="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+              )
+              .join("")}</div>`
+          : ""
+      }
+      <div class="helper-pick-list">
+        ${game.players
+          .map((p) => {
+            const on = hasReminder(p, roleId, text);
+            return `<button type="button" class="helper-pick${on ? " picked" : ""}${p.dead ? " dead" : ""}" data-h-pick="${p.id}">
+              <span class="helper-pick-name">${escapeHtml(playerLabel(p))}${p.dead ? " 💀" : ""}</span>
+              <span class="helper-pick-mark">${on ? `✓ ${escapeHtml(text)}` : ""}</span>
+            </button>`;
+          })
+          .join("")}
+      </div>
+    </div>
+    <button type="button" class="btn btn-ghost helper-close">Done</button>`;
+  document.body.style.overflow = "hidden";
+  el.querySelectorAll(".helper-close, .helper-x").forEach((b) => b.addEventListener("click", hideHelperCard));
+  el.querySelectorAll("[data-h-rem]").forEach((b) =>
+    b.addEventListener("click", () => {
+      chooseDraft.text = b.dataset.hRem;
+      renderHelperChoose();
+    })
+  );
+  el.querySelectorAll("[data-h-pick]").forEach((b) =>
+    b.addEventListener("click", () => toggleChooseReminder(b.dataset.hPick))
+  );
+}
